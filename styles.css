@@ -1,0 +1,263 @@
+/* Reset & basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f8f8;
+  color: #111;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+header h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+header h2 {
+  font-size: 1.5rem;
+  color: #444;
+}
+.subtitle {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+.contact {
+  margin-top: 1rem;
+}
+.contact a {
+  margin: 0 1rem;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.contact a:hover {
+  color: #888;
+}
+.contact span {
+  font-size: 0.8rem;
+}
+
+/* Side Tabs */
+.side-tabs {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1001; /* ensures tabs float above carousel */
+}
+.side-tabs a {
+  background: #111;
+  color: white;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-radius: 0 5px 5px 0;
+  transition: all 0.3s;
+}
+.side-tabs a:hover {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background: #555;
+}
+
+/* Remove arrows completely */
+button.prev,
+button.next {
+  display: none;
+}
+
+
+/* Project Section */
+.project-section {
+  margin: 3rem auto;
+  text-align: center;
+}
+.project-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #333;
+  border-bottom: 2px solid #aaa;
+  display: inline-block;
+  padding-bottom: 0.2rem;
+}
+
+/* Carousel */
+/* Make each carousel container stack vertically */
+.carousel-container {
+  display: block;          /* instead of flex */
+  margin: 2rem auto;
+  width: 90%;
+  max-width: 1200px;
+  position: relative;
+  overflow: hidden;        /* hides the scrollbar */
+}
+
+/* Inside the container, the carousel itself is flex */
+.carousel {
+  display: flex;
+  flex-wrap: nowrap;       /* keeps images in a row */
+  overflow-x: hidden;      /* no scrollbar */
+  scroll-behavior: smooth; /* smooth movement when hover zones kick in */
+}
+
+
+.carousel img {
+  max-height: 400px;      /* caps portrait photos */
+  max-width: 400px;       /* caps landscape photos */
+  width: auto;
+    margin: 0 10px;  /* restores spacing between photos */
+
+  height: auto;
+  object-fit: contain;    /* shows whole photo */
+  flex-shrink: 0;         /* prevents shrinking to fit everything */
+  border-radius: 10px;
+}
+
+button.prev,
+button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  border-radius: 50%;
+}
+button.prev {
+  left: 10px;
+}
+button.next {
+  right: 10px;
+}
+button:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+.hover-zone {
+  position: fixed;
+  top: 0;
+  width: 10%;
+  height: 100%;
+  z-index: 999;
+}
+
+.hover-zone.left {
+  left: 0;
+}
+
+.hover-zone.right {
+  right: 0;
+}
+
+/* Make zones invisible but active */
+.hover-zone {
+  background: transparent;
+}
+
+
+/* Make linked thumbnails match normal images */
+.carousel a.video-thumb {
+  display: inline-block;
+}
+
+.carousel a.video-thumb img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  margin: 0 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.carousel a.video-thumb img:hover {
+  transform: scale(1.05);
+}
+
+/* --- Mobile-friendly overrides --- */
+@media (max-width: 768px) {
+  /* Move side tabs to bottom nav bar */
+  .side-tabs {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    transform: none;
+    background: #111;
+    padding: 0.5rem 0;
+    z-index: 1000;
+  }
+  .side-tabs a {
+    border-radius: 5px;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  /* Make carousel images shrink to screen width */
+  .carousel img,
+  .carousel a.video-thumb img {
+    width: 90vw;
+    max-width: 300px;
+    height: auto;
+    
+  }
+
+  /* Stack contact info vertically */
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+}
+
+/* Base arrows, hidden by default */
+.carousel-container::before,
+.carousel-container::after {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Left arrow */
+.carousel-container::before {
+  content: "‹";
+  left: 10px;
+}
+
+/* Right arrow */
+.carousel-container::after {
+  content: "›";
+  right: 10px;
+}
+
+/* Show arrows only on hover */
+.carousel-container.has-overflow:hover::before,
+.carousel-container.has-overflow:hover::after {
+  opacity: 1;
+}

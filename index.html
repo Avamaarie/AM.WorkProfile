@@ -1,92 +1,156 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AvaMarie — Work & Projects</title>
-    <meta name="description" content="Modeling portfolio gallery of AvaMarie Mendoza." />
-    <style>
-      /* ---- Base ---- */
-      *, *::before, *::after { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: 'Helvetica Neue', Arial, sans-serif;
-        color: #111;
-        background: #f9f9f9;
-      }
-      img { max-width: 100%; height: auto; display: block; }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AvaMarie - Work & Projects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>AvaMarie</h1>
+    <h2>Mendoza</h2>
+    <p class="subtitle">WORK & PROJECTS</p>
+    <div class="contact">
+      <a href="mailto:your.email@example.com" aria-label="Email">
+        📧 <span>ava.maarie@yahoo.com</span>
+      </a>
+      <a href="https://instagram.com/avamaarie" target="_blank" aria-label="Instagram">
+        📷 <span>Instagram</span>
+      </a>
+    </div>
+  </header>
 
-      /* ---- Layout ---- */
-      .container { width: min(1200px, 92%); margin-inline: auto; }
+  <!-- Side Tabs -->
+  <nav class="side-tabs">
+    <a href="#editorial">Editorial</a>
+     <a href="#musicvideos">Music Videos</a>
+    <a href="#janpeyserjewelry">Jan Peyser Jewelry</a>
+    <a href="#benningtonpontoons">Bennington Pontoons</a>
+    <a href="#rvhomes">Forest River RV</a>
+    <a href="#shindigz">Shindigz</a>
+    
+  </nav>
 
-      header { text-align: center; padding: 4rem 1rem 2rem; }
-      header h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; color: #111; letter-spacing: 1px; }
-      header h2 { margin: 0.25rem 0 0; font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 400; color: #444; }
-      header p { margin-top: 0.75rem; font-size: 1rem; color: #666; letter-spacing: 2px; text-transform: uppercase; }
+  <!-- Project Section: Example -->
+<section id="editorial" class="project-section">
+  <h3 class="project-title">Editorial</h3>
 
-      /* ---- Gallery ---- */
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 1rem;
-        padding: 2rem 0 4rem;
-      }
-      .gallery-item {
-        overflow: hidden;
-        border-radius: 12px;
-        background: #fff;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .gallery-item img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        filter: grayscale(100%);
-        transition: filter 0.4s ease, transform 0.4s ease;
-      }
-      .gallery-item img:hover {
-        filter: grayscale(0%);
-        transform: scale(1.02);
-      }
+  <!-- First Wheel -->
+  <div class="carousel-container">
+    <div class="carousel">
+      <img src="model_images/IMG_0009.jpg" alt="Modeling photo 1">
+      <img src="model_images/IMG_9732.jpg" alt="Modeling photo 2">
+      <img src="model_images/5E7A8457.jpg" alt="Modeling photo 3">
+      <img src="model_images/5E7A0258.jpg" alt="Mini and me">
+      <img src="model_images/IMG_9993.jpg" alt="Modeling photo 5">
+      <img src="model_images/00b5646b-6220-4f32-b5b2-2109ef7d76ab.jpg" alt="Americanflag Smile">
+      <img src="model_images/5E7A7008.jpg" alt="Pink shirt and hair">
+      <img src="model_images/5E7A8611.jpg" alt="greenpantsFulllength 8">
+      <img src="model_images/5E7A8516.jpg" alt="WhiteshirtHeadshot 9">
+      <img src="model_images/IMG_9993.jpg" alt="Modeling photo 10">
+    </div>
+  </div>
 
-      footer { text-align: center; padding: 2rem 1rem; color: #777; font-size: 0.9rem; }
-    </style>
-  </head>
-  <body>
-    <header>
-      <h1>AvaMarie</h1>
-      <h2>Mendoza</h2>
-      <p>Work & Projects</p>
-    </header>
+  <!-- Second Wheel (stacked directly under the first) -->
+  <div class="carousel-container">
+    <div class="carousel">
+      <img src="model_images/IMG_9187.jpg" alt="Modeling photo 6">
+      <img src="model_images/IMG_8814.jpg" alt="Modeling photo 7">
+      <img src="model_images/IMG_9284.jpg" alt="Modeling photo 8">
+      <img src="model_images/IMG_9784.jpg" alt="Modeling photo 9">
+      <img src="model_images/5E7A7068.jpg" alt="pink shirt and hands 15">
+      <img src="model_images/5E7A8541.jpg" alt="blackanWhiteBodyshot 16">
+      <img src="model_images/IMG_9284.jpg" alt="Modeling photo 17">
+      <img src="model_images/IMG_9784.jpg" alt="Modeling photo 18">
+     
+    </div>
+  </div>
+</section>
 
-    <main class="container">
-      <section class="gallery">
-        <!-- Example images (replace with your own in /model images/) -->
-        <div class="gallery-item">
-          <img src="model images/photo1.jpg" alt="Modeling photo 1" />
-        </div>
-        <div class="gallery-item">
-          <img src="model images/photo2.jpg" alt="Modeling photo 2" />
-        </div>
-        <div class="gallery-item">
-          <img src="model images/photo3.jpg" alt="Modeling photo 3" />
-        </div>
-        <div class="gallery-item">
-          <img src="model images/photo4.jpg" alt="Modeling photo 4" />
-        </div>
-        <!-- Keep adding more <div class="gallery-item"><img src="model images/yourphoto.jpg" alt="..." /></div> -->
-      </section>
-    </main>
+<section id="musicvideos" class="project-section">
+  <h3 class="project-title">Music Videos</h3>
+  <div class="carousel-container">
+    <div class="carousel">
+      
+  
 
-    <footer>
-      <p>© <span id="y"></span> AvaMarie Mendoza • Portfolio</p>
-    </footer>
+      <!-- YouTube thumbnails -->
+      <a href="https://youtu.be/T5wGb_a9pwI" target="_blank" class="video-thumb">
+        <img src="https://img.youtube.com/vi/T5wGb_a9pwI/hqdefault.jpg" alt="YouTube Video">
+      </a>
 
-    <script>
-      document.getElementById('y').textContent = new Date().getFullYear();
-    </script>
-  </body>
+      <a href="https://youtu.be/G27JP6S0Bz8" target="_blank" class="video-thumb">
+        <img src="https://img.youtube.com/vi/G27JP6S0Bz8/hqdefault.jpg" alt="YouTube Video">
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+   <section id="janpeyserjewelry" class="project-section">
+    <h3 class="project-title">Jan Peyser Jewelry</h3>
+    <div class="carousel-container">
+      <button class="prev">&#10094;</button>
+      <div class="carousel">
+        <img src="model_images/0c0221e0-0840-4adb-ac53-2d4881a5d373.jpg" alt="Modeling photo 1">
+        <img src="model_images/e39bc45e-2beb-42ff-812d-a0416f1c8590.jpg" alt="Modeling photo 2">
+          <img src="model_images/aeebfc6a-d414-4f91-8556-eaa510a5e764.jpg" alt="Modeling photo ">
+        <img src="model_images/450f7b78-1f8a-4732-b63f-a42eaf6f18ba.jpg" alt="Modeling photo 3">
+        <img src="model_images/1b616480-144f-4ea5-8eb0-61d90fe75137.jpg" alt="Modeling photo 4">
+        
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+  
+   <section id="benningtonpontoons" class="project-section">
+    <h3 class="project-title">Bennington Pontoons</h3>
+    <div class="carousel-container">
+      <button class="prev">&#10094;</button>
+      <div class="carousel">
+        <img src="model_images/edd55f03-4c8c-4f20-97e8-cc854ebcc1b2.jpg" alt="Modeling photo 1">
+        <img src="model_images/ed6e2c6c-8907-42b3-aa35-1f0879583f25.jpg" alt="Modeling photo 2">
+        <img src="model_images/d46ab515-e3bc-46b2-b668-7b5191b2f133.jpg" alt="Modeling photo 3">
+        
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+
+  
+   <section id="rvhomes" class="project-section">
+    <h3 class="project-title">Forest River RV</h3>
+    <div class="carousel-container">
+      <button class="prev">&#10094;</button>
+      <div class="carousel">
+        <img src="" alt="Coming Soon When Published">
+       
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+
+  
+   <section id="shindigz" class="project-section">
+    <h3 class="project-title">Shindigz</h3>
+    <div class="carousel-container">
+      <button class="prev">&#10094;</button>
+      <div class="carousel">
+        <img src="model_images/c3aed237-a7f9-45c3-b4ff-18e04c488a07.jpg" alt="Modeling photo 1">
+        <img src="model_images/a9258050-9ea7-4289-9926-8b29e230ab78.jpg" alt="Modeling photo 2">
+        <img src="model_images/ff482c50-e7a2-451b-a20e-d721a0dd420d.jpg" alt="Modeling photo 3">
+        
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+  <!-- Copy/Paste more project sections for Runway, Commercial, etc. -->
+
+  <script src="script.js"></script>
+</body>
 </html>
