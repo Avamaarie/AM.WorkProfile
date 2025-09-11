@@ -261,3 +261,36 @@ button:hover {
 .carousel-container.has-overflow:hover::after {
   opacity: 1;
 }
+
+.carousel-wrapper {
+  position: relative;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.6);
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 2rem;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  display: none; /* default hidden */
+  z-index: 10;
+}
+
+.scroll-btn.left {
+  left: 5px;
+}
+
+.scroll-btn.right {
+  right: 5px;
+}
+
+.carousel {
+  overflow-x: auto;
+  display: flex;
+  scroll-behavior: smooth; /* makes button scrolling smooth */
+}

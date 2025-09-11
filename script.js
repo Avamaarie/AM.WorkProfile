@@ -106,3 +106,26 @@ function checkOverflow() {
   window.addEventListener('resize', checkOverflow); // run on resize
 });
 
+document.querySelectorAll('.carousel-wrapper').forEach(wrapper => {
+  const carousel = wrapper.querySelector('.carousel');
+  const items = carousel.querySelectorAll('.carousel-item');
+  const btnLeft = wrapper.querySelector('.scroll-btn.left');
+  const btnRight = wrapper.querySelector('.scroll-btn.right');
+
+  // Only show buttons if there are more than 4 items
+  if (items.length > 4) {
+    btnLeft.style.display = 'block';
+    btnRight.style.display = 'block';
+  }
+
+  // Scroll amount = width of one item (or adjust as you like)
+  const scrollAmount = items[0]?.offsetWidth || 200;
+
+  btnLeft.addEventListener('click', () => {
+    carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  });
+
+  btnRight.addEventListener('click', () => {
+    carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  });
+});
